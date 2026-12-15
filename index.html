@@ -3,19 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>زهرة أسوان للشحن والتخليص الجمركي</title>
+<title>شركة زهرة أسوان للشحن والتخليص الجمركي</title>
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',Tahoma}
-body{margin:0;background:#eef2f0}
-header{background:#07382c;color:#fff;text-align:center;padding:18px}
-header h1{margin:0;font-size:24px}
-header p{margin:4px 0;color:#ffd700;font-size:13px}
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial}
+body{margin:0;background:#eef2f0;color:#222}
+header{background:#07382c;color:#fff;text-align:center;padding:20px 10px}
+header .logo{font-size:48px}
+header h1{margin:5px 0;font-size:26px}
+header p{margin:0;color:#ffd700;font-size:14px}
 .box{max-width:1150px;margin:auto;padding:14px}
 .card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 3px 12px #0001}
-input,select{width:100%;padding:11px;margin:5px 0;border:1px solid #ccc;border-radius:9px}
-label{font-weight:bold;font-size:13px}
-button{padding:11px 16px;border:0;border-radius:9px;cursor:pointer;font-weight:bold;margin:3px}
-.g{background:#07382c;color:#fff}.b{background:#0b6bff;color:#fff}.r{background:#d32f2f;color:#fff}.o{background:#ff9800;color:#fff}.y{background:#ffd700}.gr{background:#eee}
+input,select{width:100%;padding:11px;margin:5px 0;border:1px solid #ccc;border-radius:9px;font-size:14px}
+label{font-weight:bold;font-size:13px;display:block;margin-top:6px}
+button{padding:11px 16px;border:0;border-radius:9px;cursor:pointer;font-weight:bold;margin:3px;font-size:14px}
+.g{background:#07382c;color:#fff}.b{background:#0b6bff;color:#fff}.r{background:#d32f2f;color:#fff}.o{background:#ff9800;color:#fff}.gr{background:#eee;color:#222}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:700px){.grid{grid-template-columns:1fr}}
 table{width:100%;border-collapse:collapse;font-size:13px}
@@ -23,25 +24,27 @@ th,td{border:1px solid #ddd;padding:9px;text-align:center}
 th{background:#07382c;color:#fff}
 .hide{display:none}
 .stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
-.stat{background:#07382c;color:#fff;padding:15px;border-radius:12px;text-align:center}
+.stat{background:#07382c;color:#fff;padding:14px;border-radius:12px;text-align:center}
 .stat b{font-size:22px;display:block}
 .stat:nth-child(2){background:#0b6bff}.stat:nth-child(3){background:#ff9800}.stat:nth-child(4){background:#198754}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+.flex{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
 @media print{body{background:#fff}.no-print{display:none!important}.card{box-shadow:none;border:0}}
 .p-head{text-align:center;border-bottom:4px double #07382c;padding-bottom:10px}
 .p-head h2{color:#07382c;margin:5px 0}
-.p-footer{text-align:center;border-top:3px solid #07382c;margin-top:20px;padding-top:10px;font-size:12px}
+.p-footer{text-align:center;border-top:3px solid #07382c;margin-top:20px;padding-top:10px;font-size:12px;line-height:1.8}
 .p-box{border:2px solid #07382c;padding:16px;border-radius:10px;margin:12px 0}
-.flex{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<header class="no-print"><h1>🌸 شركة زهرة أسوان للشحن والتخليص الجمركي</h1><p>منفستو الشحن - إدارة متكاملة</p></header>
+<header class="no-print"><div class="logo">🌸</div><h1>شركة زهرة أسوان للشحن والتخليص الجمركي</h1><p>منفستو الشحن - نظام إداري متكامل</p></header>
 
 <div class="box">
 <!-- دخول -->
-<div class="card no-print" id="login">
-<h2 style="text-align:center">دخول الموظفين</h2>
-<label>اسم الموظف</label><input id="emp" placeholder="مثال: أحمد">
+<div class="card no-print" id="loginBox">
+<h2 style="text-align:center;margin:0">دخول الموظفين</h2>
+<p style="text-align:center;font-size:12px;color:#777">الدخول للموظفين فقط - من الكمبيوتر</p>
+<label>اسم الموظف</label><input id="emp" placeholder="مثال: أحمد محمد">
 <label>الدور الوظيفي</label>
 <select id="role">
 <option value="general">المدير العام</option>
@@ -50,9 +53,11 @@ th{background:#07382c;color:#fff}
 <option value="warehouse">مدير المخازن</option>
 <option value="keeper">أمين المخزن</option>
 </select>
-<label>كلمة المرور</label><input id="pass" type="password" placeholder="اكتب كلمة المرور">
-<p style="font-size:12px;color:#777;text-align:center">كلمات المرور التجريبية: مدير عام 1111 | إداري 2222 | مدخل بيانات 3333 | مدير مخازن 4444 | أمين مخزن 5555<br>غيرها بعدين من الكود</p>
-<button class="g" style="width:100%" onclick="login()">دخول للنظام</button>
+<label>كلمة المرور</label><input id="pass" type="password" placeholder="كلمة المرور">
+<div style="background:#f9f9f9;padding:10px;border-radius:8px;font-size:12px;text-align:center;line-height:1.9">
+<b>كلمات المرور:</b><br>المدير العام: 1111 | المدير الإداري: 2222 | مدخل البيانات: 3333 | مدير المخازن: 4444 | أمين المخزن: 5555
+</div>
+<button class="g" style="width:100%" onclick="doLogin()">دخول للنظام</button>
 </div>
 
 <div id="app" class="hide">
@@ -62,102 +67,172 @@ th{background:#07382c;color:#fff}
 <div class="stat"><b id="cAll">0</b>إجمالي الشحنات</div>
 <div class="stat"><b id="cYes">0</b>تم الاستلام</div>
 <div class="stat"><b id="cNo">0</b>لم يستلم</div>
-<div class="stat"><b id="cToday">0</b>اليوم</div>
+<div class="stat"><b id="cToday">0</b>شحنات اليوم</div>
 </div>
 
-<!-- نموذج -->
+<!-- النموذج - لا يظهر لأمين المخزن -->
 <div class="card no-print" id="formCard">
-<h3>➕ إضافة / تعديل شحنة</h3>
+<h3 style="margin:0">➕ إضافة / تعديل منفستو</h3>
 <div class="grid">
 <div><label>اسم المرسل *</label><input id="sName"></div>
-<div><label>رقم هاتف المرسل *</label><input id="sPhone"></div>
+<div><label>رقم هاتف المرسل *</label><input id="sPhone" type="tel"></div>
 <div><label>اسم المرسل إليه *</label><input id="rName"></div>
-<div><label>رقم هاتف المرسل إليه *</label><input id="rPhone"></div>
+<div><label>رقم هاتف المرسل إليه *</label><input id="rPhone" type="tel"></div>
 <div><label>رقم البوليصة *</label><input id="policy"></div>
-<div><label>إثبات الشخصية</label><input id="idCard" placeholder="بطاقة / جواز"></div>
-<div><label>الوجهة</label><input id="dest" placeholder="مثال: القاهرة - أسوان"></div>
-<div><label>العنوان بالتفصيل</label><input id="address"></div>
-<div><label>عدد الطرود</label><input id="count" type="number" value="1"></div>
+<div><label>إثبات الشخصية</label><input id="idCard" placeholder="رقم البطاقة / جواز السفر"></div>
+<div><label>الوجهة *</label><input id="dest" placeholder="مثال: القاهرة - أسوان"></div>
+<div><label>العنوان</label><input id="address" placeholder="العنوان بالتفصيل"></div>
+<div><label>عدد الطرود</label><input id="count" type="number" value="1" min="1"></div>
 <div><label>حالة الاستلام</label><select id="status"><option>لم يستلم</option><option>استلم</option></select></div>
 </div>
-<label>ملاحظات</label><input id="notes">
+<label>ملاحظات</label><input id="notes" placeholder="أي ملاحظات إضافية">
 <input type="hidden" id="editIdx" value="-1">
-<button class="g" onclick="save()">💾 حفظ</button>
-<button class="gr" onclick="clearF()">مسح</button>
+<button class="g" onclick="saveData()">💾 حفظ / إضافة</button>
+<button class="gr" onclick="clearForm()">مسح النموذج</button>
 </div>
 
 <div class="card no-print">
+<h3 style="margin:0 0 10px">🔍 بحث وطباعة</h3>
 <div class="grid">
-<div><label>🔍 بحث باسم العميل</label><input id="qName" oninput="render()" placeholder="مرسل أو مستلم"></div>
-<div><label>🔍 بحث برقم البوليصة</label><input id="qPol" oninput="render()" placeholder="رقم البوليصة"></div>
+<div><label>بحث باسم العميل</label><input id="qName" oninput="render()" placeholder="ابحث باسم المرسل أو المرسل إليه"></div>
+<div><label>بحث برقم البوليصة</label><input id="qPol" oninput="render()" placeholder="رقم البوليصة"></div>
 </div>
 <br>
 <button class="b" onclick="printAll()">🖨️ طباعة المنفستو كامل</button>
-<button class="o" onclick="exportPDF()">📄 طباعة PDF</button>
+<button class="o" onclick="printAll()">📄 طباعة PDF - اختر Save as PDF من الطابعة</button>
 <button class="g" onclick="downloadBackup()">⬇️ نسخة احتياطية</button>
 </div>
 
-<div class="card"><h3>📋 بيان المنفستو</h3><div style="overflow:auto"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div></div>
+<div class="card"><h3 style="margin:0 0 10px">📋 بيان المنفستو</h3><div style="overflow:auto"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div></div>
 </div>
 </div>
 
-<!-- طباعة -->
+<!-- منطقة الطباعة -->
 <div id="printArea" class="hide" style="padding:20px;background:#fff">
-<div class="p-head"><div style="font-size:45px">🌸</div><h2>شركة زهرة أسوان للشحن والتخليص الجمركي</h2><p>Zahrat Aswan For Shipping & Customs Clearance</p><p><b>منفستو شحن رسمي</b></p></div>
+<div class="p-head"><div style="font-size:48px">🌸</div><h2>شركة زهرة أسوان للشحن والتخليص الجمركي</h2><p>Zahrat Aswan For Shipping &amp; Customs Clearance</p><p><b>منفستو شحن رسمي</b></p></div>
 <div id="printBody"></div>
-<div class="p-footer"><b>العنوان:</b> أسوان - شارع الكورنيش - جمهورية مصر العربية<br><b>أرقام الهواتف:</b> 01100000000 | 01000000000 | 01200000000 | 097-2300000<br>توقيع المدير: ................. &nbsp; توقيع أمين المخزن: ................. &nbsp; ختم الشركة</div>
+<div class="p-footer"><b>العنوان:</b> أسوان - شارع الكورنيش - جمهورية مصر العربية<br><b>أرقام الهواتف:</b> 01100000000 | 01000000000 | 01200000000 | 097-2300000<br>توقيع المدير: ................. &nbsp; توقيع أمين المخزن: ................. &nbsp; ختم الشركة: .................</div>
 </div>
 
 <script>
-let DB=JSON.parse(localStorage.getItem('zahra_v2')||'[]');
-let ROLE='',EMP='';
-let PASSES={general:'1111',admin:'2222',data:'3333',warehouse:'4444',keeper:'5555'};
-let NAMES={general:'المدير العام',admin:'المدير الإداري',data:'مدخل البيانات',warehouse:'مدير المخازن',keeper:'أمين المخزن'};
-function login(){
-  let p=document.getElementById('pass').value;
-  ROLE=document.getElementById('role').value; EMP=document.getElementById('emp').value||'موظف';
-  if(p!==PASSES[ROLE]){alert('كلمة المرور غير صحيحة');return}
-  document.getElementById('login').classList.add('hide');
+var DB = JSON.parse(localStorage.getItem('zahra_manifest_v3') || '[]');
+var ROLE = '';
+var EMP = '';
+var PASSES = {general:'1111',admin:'2222',data:'3333',[STRIPPED]
+var NAMES = {general:'المدير العام',admin:'المدير الإداري',data:'مدخل البيانات',warehouse:'مدير المخازن',keeper:'أمين المخزن'};
+
+function doLogin(){
+  var p = document.getElementById('pass').value;
+  ROLE = document.getElementById('role').value;
+  EMP = document.getElementById('emp').value || 'موظف';
+  if(p !== PASSES[ROLE]){ alert('كلمة المرور غير صحيحة'); return; }
+  document.getElementById('loginBox').classList.add('hide');
   document.getElementById('app').classList.remove('hide');
-  document.getElementById('uName').innerText=EMP;
-  document.getElementById('uRole').innerText=NAMES[ROLE];
-  if(ROLE==='keeper') document.getElementById('formCard').classList.add('hide');
+  document.getElementById('uName').innerText = EMP;
+  document.getElementById('uRole').innerText = NAMES[ROLE];
+  if(ROLE === 'keeper'){
+    document.getElementById('formCard').classList.add('hide');
+  } else {
+    document.getElementById('formCard').classList.remove('hide');
+  }
   render();
 }
-function v(id){return document.getElementById(id).value.trim()}
-function clearF(){['sName','sPhone','rName','rPhone','policy','idCard','dest','address','notes'].forEach(i=>document.getElementById(i).value='');document.getElementById('editIdx').value='-1';document.getElementById('count').value=1}
-function save(){
-  let o={sName:v('sName'),sPhone:v('sPhone'),rName:v('rName'),rPhone:v('rPhone'),policy:v('policy'),idCard:v('idCard'),dest:v('dest'),address:v('address'),count:v('count')||1,status:v('status'),notes:v('notes'),date:new Date().toLocaleDateString('ar-EG'),time:new Date().toLocaleTimeString('ar-EG')};
-  if(!o.sName||!o.rName||!o.policy){alert('اكمل اسم المرسل والمستلم ورقم البوليصة');return}
-  let idx=document.getElementById('editIdx').value;
-  if(idx==-1) DB.push(o); else DB[idx]=o;
-  localStorage.setItem('zahra_v2',JSON.stringify(DB)); clearF(); render(); alert('تم الحفظ ✅');
+function v(id){ return document.getElementById(id).value.trim(); }
+function clearForm(){
+  var ids = ['sName','sPhone','rName','rPhone','policy','idCard','dest','address','notes'];
+  for(var i=0;i<ids.length;i++){ document.getElementById(ids[i]).value=''; }
+  document.getElementById('count').value = 1;
+  document.getElementById('status').value = 'لم يستلم';
+  document.getElementById('editIdx').value = '-1';
+}
+function saveData(){
+  var o = {sName:v('sName'),sPhone:v('sPhone'),rName:v('rName'),rPhone:v('rPhone'),policy:v('policy'),idCard:v('idCard'),dest:v('dest'),address:v('address'),count:v('count')||'1',status:v('status'),notes:v('notes'),date:new Date().toLocaleDateString('ar-EG'),time:new Date().toLocaleTimeString('ar-EG')};
+  if(!o.sName || !o.rName || !o.policy){ alert('لازم تكمل: اسم المرسل + اسم المرسل إليه + رقم البوليصة'); return; }
+  var idx = document.getElementById('editIdx').value;
+  if(idx === '-1'){ DB.push(o); } else { DB[parseInt(idx)] = o; }
+  localStorage.setItem('zahra_manifest_v3', JSON.stringify(DB));
+  clearForm(); render(); alert('تم الحفظ بنجاح ✅');
 }
 function render(){
-  let q=document.getElementById('qName').value.toLowerCase(), qp=document.getElementById('qPol').value.toLowerCase();
-  let list=DB.filter(d=>(d.sName+d.rName).toLowerCase().includes(q)&&d.policy.toLowerCase().includes(qp));
-  document.getElementById('cAll').innerText=DB.length;
-  document.getElementById('cYes').innerText=DB.filter(d=>d.status==='استلم').length;
-  document.getElementById('cNo').innerText=DB.filter(d=>d.status!=='استلم').length;
-  document.getElementById('cToday').innerText=DB.filter(d=>d.date===new Date().toLocaleDateString('ar-EG')).length;
-  let th=document.getElementById('th'), tb=document.getElementById('tb');
-  if(ROLE==='keeper'){
-    th.innerHTML='<th>المرسل</th><th>المستلم</th><th>رقم هاتف المستلم</th><th>رقم البوليصة</th><th>الحالة</th><th>تغيير الحالة</th>';
-    tb.innerHTML=list.map(d=>{let i=DB.indexOf(d);return `<tr><td>${d.sName}</td><td>${d.rName}</td><td>${d.rPhone}</td><td>${d.policy}</td><td><b style="color:${d.status==='استلم'?'green':'red'}">${d.status}</b></td><td><button class="b" onclick="toggle(${i})">${d.status==='استلم'?'اجعله لم يستلم':'اجعله استلم'}</button></td></tr>`}).join('')||'<tr><td colspan="6">لا توجد بيانات</td></tr>';
-  }else{
-    th.innerHTML='<th>#</th><th>المرسل</th><th>هاتف المرسل</th><th>المرسل إليه</th><th>هاتفه</th><th>البوليصة</th><th>إثبات الشخصية</th><th>الوجهة</th><th>العنوان</th><th>العدد</th><th>الحالة</th><th>إجراءات</th>';
-    tb.innerHTML=list.map(d=>{let i=DB.indexOf(d);return `<tr><td>${i+1}</td><td>${d.sName}</td><td>${d.sPhone}</td><td>${d.rName}</td><td>${d.rPhone}</td><td>${d.policy}</td><td>${d.idCard}</td><td>${d.dest}</td><td>${d.address}</td><td>${d.count}</td><td>${d.status}</td><td style="white-space:nowrap"><button class="b" onclick="edit(${i})">تعديل</button><button class="o" onclick="printOne(${i})">طباعة</button><button class="r" onclick="del(${i})">حذف</button></td></tr>`}).join('')||'<tr><td colspan="12">لا توجد بيانات</td></tr>';
+  var q = document.getElementById('qName').value.toLowerCase();
+  var qp = document.getElementById('qPol').value.toLowerCase();
+  var list = [];
+  for(var k=0;k<DB.length;k++){
+    var d = DB[k];
+    var nameAll = (d.sName + ' ' + d.rName).toLowerCase();
+    if(nameAll.indexOf(q) !== -1 && d.policy.toLowerCase().indexOf(qp) !== -1){ list.push({item:d, idx:k}); }
+  }
+  var today = new Date().toLocaleDateString('ar-EG');
+  var yes = 0, no = 0, tod = 0;
+  for(var j=0;j<DB.length;j++){ if(DB[j].status==='استلم'){yes++;} else {no++;} if(DB[j].date===today){tod++;} }
+  document.getElementById('cAll').innerText = DB.length;
+  document.getElementById('cYes').innerText = yes;
+  document.getElementById('cNo').innerText = no;
+  document.getElementById('cToday').innerText = tod;
+  var th = document.getElementById('th');
+  var tb = document.getElementById('tb');
+  if(ROLE === 'keeper'){
+    th.innerHTML = '<th>المرسل</th><th>المستلم</th><th>رقم هاتف المستلم</th><th>رقم البوليصة</th><th>الوجهة</th><th>الحالة</th><th>تغيير الحالة</th>';
+    if(list.length===0){ tb.innerHTML = '<tr><td colspan="7">لا توجد بيانات</td></tr>'; return; }
+    var htmlK = '';
+    for(var a=0;a<list.length;a++){
+      var dk = list[a].item; var ik = list[a].idx;
+      htmlK += '<tr><td>'+dk.sName+'</td><td>'+dk.rName+'</td><td>'+dk.rPhone+'</td><td>'+dk.policy+'</td><td>'+dk.dest+'</td><td><b style="color:'+(dk.status==='استلم'?'green':'red')+'">'+dk.status+'</b></td><td><button class="b" onclick="toggleStatus('+ik+')">تغيير الحالة</button></td></tr>';
+    }
+    tb.innerHTML = htmlK;
+  } else {
+    th.innerHTML = '<th>#</th><th>المرسل</th><th>هاتف المرسل</th><th>المرسل إليه</th><th>هاتفه</th><th>البوليصة</th><th>إثبات الشخصية</th><th>الوجهة</th><th>العنوان</th><th>العدد</th><th>الحالة</th><th>إجراءات</th>';
+    if(list.length===0){ tb.innerHTML = '<tr><td colspan="12">لا توجد بيانات</td></tr>'; return; }
+    var html = '';
+    for(var b=0;b<list.length;b++){
+      var dd = list[b].item; var ib = list[b].idx;
+      html += '<tr><td>'+(ib+1)+'</td><td>'+dd.sName+'</td><td>'+dd.sPhone+'</td><td>'+dd.rName+'</td><td>'+dd.rPhone+'</td><td>'+dd.policy+'</td><td>'+dd.idCard+'</td><td>'+dd.dest+'</td><td>'+dd.address+'</td><td>'+dd.count+'</td><td>'+dd.status+'</td><td style="white-space:nowrap"><button class="b" onclick="editOne('+ib+')">تعديل</button><button class="o" onclick="printOne('+ib+')">طباعة</button><button class="r" onclick="deleteOne('+ib+')">حذف</button></td></tr>';
+    }
+    tb.innerHTML = html;
   }
 }
-function toggle(i){DB[i].status=DB[i].status==='استلم'?'لم يستلم':'استلم';localStorage.setItem('zahra_v2',JSON.stringify(DB));render()}
-function edit(i){let d=DB[i];document.getElementById('sName').value=d.sName;document.getElementById('sPhone').value=d.sPhone;document.getElementById('rName').value=d.rName;document.getElementById('rPhone').value=d.rPhone;document.getElementById('policy').value=d.policy;document.getElementById('idCard').value=d.idCard;document.getElementById('dest').value=d.dest;document.getElementById('address').value=d.address;document.getElementById('count').value=d.count;document.getElementById('status').value=d.status;document.getElementById('notes').value=d.notes;document.getElementById('editIdx').value=i;window.scrollTo(0,0)}
-function del(i){if(confirm('حذف هذا العميل؟')){DB.splice(i,1);localStorage.setItem('zahra_v2',JSON.stringify(DB));render()}}
-function oneHTML(d){return `<div class="p-box"><div class="flex"><span><b>اسم المرسل:</b> ${d.sName}</span><span><b>هاتف المرسل:</b> ${d.sPhone}</span></div><div class="flex"><span><b>اسم المرسل إليه:</b> ${d.rName}</span><span><b>هاتفه:</b> ${d.rPhone}</span></div><div class="flex"><span><b>رقم البوليصة:</b> ${d.policy}</span><span><b>إثبات الشخصية:</b> ${d.idCard}</span><span><b>الوجهة:</b> ${d.dest}</span></div><p><b>العنوان:</b> ${d.address} | <b>عدد الطرود:</b> ${d.count} | <b>الحالة:</b> ${d.status} | <b>التاريخ:</b> ${d.date}</p><p><b>ملاحظات:</b> ${d.notes||'-'}</p><br><div class="flex"><span>توقيع المرسل: ............</span><span>توقيع المستلم: ............</span><span>ختم الشركة: ............</span></div></div>`}
-function doPrint(html){document.getElementById('printBody').innerHTML=html;let a=document.getElementById('printArea');a.classList.remove('hide');window.print();setTimeout(()=>a.classList.add('hide'),600)}
-function printOne(i){doPrint(oneHTML(DB[i]))}
-function printAll(){if(!DB.length)return alert('لا توجد بيانات');doPrint(DB.map(oneHTML).join(''))}
-function exportPDF(){printAll()}
-function downloadBackup(){let b=new Blob([JSON.stringify(DB)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='manifesto-backup.json';a.click()}
+function toggleStatus(i){
+  DB[i].status = (DB[i].status==='استلم' ? 'لم يستلم' : 'استلم');
+  localStorage.setItem('zahra_manifest_v3', JSON.stringify(DB)); render();
+}
+function editOne(i){
+  var d = DB[i];
+  document.getElementById('sName').value=d.sName;
+  document.getElementById('sPhone').value=d.sPhone;
+  document.getElementById('rName').value=d.rName;
+  document.getElementById('rPhone').value=d.rPhone;
+  document.getElementById('policy').value=d.policy;
+  document.getElementById('idCard').value=d.idCard;
+  document.getElementById('dest').value=d.dest;
+  document.getElementById('address').value=d.address;
+  document.getElementById('count').value=d.count;
+  document.getElementById('status').value=d.status;
+  document.getElementById('notes').value=d.notes||'';
+  document.getElementById('editIdx').value=i;
+  window.scrollTo(0,0); alert('عدل البيانات ثم اضغط حفظ');
+}
+function deleteOne(i){
+  if(confirm('هل تريد حذف هذا العميل؟')){ DB.splice(i,1); localStorage.setItem('zahra_manifest_v3', JSON.stringify(DB)); render(); }
+}
+function oneHTML(d){
+  return '<div class="p-box"><div class="flex"><span><b>اسم المرسل:</b> '+d.sName+'</span><span><b>هاتف المرسل:</b> '+d.sPhone+'</span></div><div class="flex"><span><b>اسم المرسل إليه:</b> '+d.rName+'</span><span><b>هاتفه:</b> '+d.rPhone+'</span></div><div class="flex"><span><b>رقم البوليصة:</b> '+d.policy+'</span><span><b>إثبات الشخصية:</b> '+d.idCard+'</span><span><b>الوجهة:</b> '+d.dest+'</span></div><p><b>العنوان:</b> '+d.address+' | <b>عدد الطرود:</b> '+d.count+' | <b>الحالة:</b> '+d.status+' | <b>التاريخ:</b> '+d.date+'</p><p><b>ملاحظات:</b> '+(d.notes||'-')+'</p><br><div class="flex"><span>توقيع المرسل: ............</span><span>توقيع المستلم: ............</span><span>ختم الشركة: ............</span></div></div>';
+}
+function doPrint(html){
+  document.getElementById('printBody').innerHTML = html;
+  var a = document.getElementById('printArea');
+  a.classList.remove('hide'); window.print(); setTimeout(function(){ a.classList.add('hide'); }, 800);
+}
+function printOne(i){ doPrint(oneHTML(DB[i])); }
+function printAll(){
+  if(DB.length===0){ alert('لا توجد بيانات للطباعة'); return; }
+  var all = '';
+  for(var i=0;i<DB.length;i++){ all += oneHTML(DB[i]); }
+  doPrint(all);
+}
+function downloadBackup(){
+  var blob = new Blob([JSON.stringify(DB)], {type:'application/json'});
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'manifesto-backup.json'; a.click();
+}
 </script>
 </body>
 </html>
