@@ -91,7 +91,12 @@ td{padding:10px;border-bottom:1px solid #eee;text-align:center}
 var DB=[];
 try{DB=JSON.parse(localStorage.getItem('zahra_v4')||'[]')}catch(e){DB=[]}
 var ROLE='';
-var PASSES={general:'1111',admin:'2222',data:'3333',[STRIPPED]
+var PASSES={};
+PASSES.general='1111';
+PASSES.admin='2222';
+PASSES.data='3333';
+PASSES.warehouse='4444';
+PASSES.keeper='5555';
 var NAMES={general:'المدير العام',admin:'المدير الإداري',data:'مدخل البيانات',warehouse:'مدير المخازن',keeper:'أمين المخزن'};
 function login(){
   ROLE=document.getElementById('role').value;
