@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شركة زهرة أسوان</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma}
+body{margin:0;background:#f2f4f3;min-height:100vh}
+.header{background:linear-gradient(135deg,#07382c,#0a5c48);color:#fff;padding:22px 15px;text-align:center;border-bottom:5px solid #c9a227}
+.header .logo{font-size:60px}
+.header h1{margin:5px 0;font-size:27px}
+.header p{color:#ffd700;margin:0;font-weight:bold;letter-spacing:1px}
+.wrap{max-width:1150px;margin:auto;padding:15px}
+.card{background:#fff;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.07)}
+input,select{width:100%;padding:13px;margin:6px 0;border:2px solid #e8e8e8;border-radius:12px;font-size:14px;background:#fafafa}
+button{padding:11px 16px;border:0;border-radius:11px;font-weight:bold;cursor:pointer;margin:3px}
+.g{background:#07382c;color:#fff;width:100%;font-size:16px}.g2{background:#07382c;color:#fff}.b{background:#0b6bff;color:#fff}.r{background:#e53935;color:#fff}.o{background:#ff8f00;color:#fff}.gr{background:#eee}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+th{padding:12px 6px;background:#07382c;color:#fff;word-wrap:break-word}
+td{padding:10px 6px;border-bottom:1px solid #eee;text-align:center;word-wrap:break-word}
+.hide{display:none}
+.badge{background:#e6f4ea;color:#0a7a3d;padding:5px 12px;border-radius:20px;font-weight:bold}
+.badge-red{background:#ffecec;color:#d32f2f}
+@media print{body{background:#fff}.no-print{display:none!important}.print-box{display:block!important}}
+.print-box{display:none;background:#fff;padding:10px}
+.print-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}
+.print-table th,.print-table td{border:1px solid #000;padding:8px 4px;text-align:center}
+.print-table th{background:#07382c!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+</style>
+</head>
+<body>
+<div class="header no-print"><div class="logo">🌸</div><h1>شركة زهرة أسوان للشحن والتخليص الجمركي</h1><p>Zahrat Aswan For Shipping & Customs Clearance</p></div>
+<div class="wrap">
+<div class="card no-print" id="loginBox">
+<h3 style="text-align:center">🔐 دخول الموظفين</h3>
+<label>الدور الوظيفي</label>
+<select id="role">
+<option value="general">المدير العام</option>
+<option value="admin">المدير الإداري</option>
+<option value="data">مدخل البيانات</option>
+<option value="warehouse">مدير المخازن</option>
+<option value="keeper">أمين المخزن</option>
+</select>
+<label>كلمة المرور</label>
+<input id="pass" type="password" placeholder="اكتب كلمة المرور">
+<div style="background:#fff8e1;padding:10px;border-radius:10px;font-size:13px;text-align:center;line-height:1.9">المدير العام: 1111 | المدير الإداري: 2222 | مدخل البيانات: 3333 | مدير المخازن: 4444 | أمين المخزن: 5555</div>
+<button class="g" onclick="login()">دخول ➜</button>
+</div>
+<div id="app" class="hide">
+<div class="card no-print" style="display:flex;justify-content:space-between;align-items:center"><b id="who"></b><button class="r" onclick="location.reload()">خروج</button></div>
+<div class="card no-print" id="formCard">
+<h3>➕ إضافة / تعديل منفستو</h3>
+<div class="grid">
+<input id="sName" placeholder="اسم المرسل *">
+<input id="sPhone" placeholder="رقم هاتف المرسل">
+<input id="rName" placeholder="اسم المرسل إليه *">
+<input id="rPhone" placeholder="رقم هاتف المرسل إليه">
+<input id="policy" placeholder="رقم البوليصة *">
+<input id="idCard" placeholder="إثبات الشخصية">
+<select id="dest"><option value="">اختر الوجهة *</option><option>الخرطوم</option><option>أمدرمان</option><option>شرق النيل</option><option>عطبرة</option><option>دنقلا</option><option>حلفا</option><option>القضارف</option><option>بورتسودان</option></select>
+<input id="address" placeholder="العنوان">
+</div>
+<select id="status"><option>لم يستلم</option><option>استلم</option></select>
+<input type="hidden" id="editIdx" value="-1">
+<button class="g2" onclick="saveData()">💾 حفظ</button>
+<button class="gr" onclick="clearF()">مسح</button>
+</div>
+<div class="card no-print">
+<input id="q" oninput="render()" placeholder="🔍 بحث باسم العميل (مرسل / مستلم)">
+<button class="b" onclick="printAll()">🖨️ طباعة المنفستو كامل</button>
+<button class="o" onclick="printAll()">📄 طباعة PDF</button>
+</div>
+<div class="card"><h3>📋 بيان المنفستو</h3><div style="overflow:auto"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div></div>
+</div>
+</div>
+<div class="print-box" id="printArea">
+<div style="text-align:center;border-bottom:3px solid #07382c;padding-bottom:10px"><div style="font-size:48px">🌸</div><h2 style="margin:5px 0;color:#07382c">شركة زهرة أسوان للشحن والتخليص الجمركي</h2><p style="margin:0;color:#b8860b;font-weight:bold">Zahrat Aswan For Shipping & Customs Clearance</p></div>
+<div id="printBody" style="margin-top:15px"></div>
+<div style="text-align:center;border-top:2px solid #000;padding-top:10px;margin-top:15px;line-height:1.8"><b>العنوان:</b> أسوان - الكورنيش &nbsp;|&nbsp; <b>الهواتف:</b> 01100000000 - 01000000000<br><b>الوجهات:</b> الخرطوم - أمدرمان - شرق النيل - عطبرة - دنقلا - حلفا - القضارف - بورتسودان</div>
+</div>
+<script>
+var DB=[];
+try{DB=JSON.parse(localStorage.getItem('zahra_v6')||'[]')}catch(e){DB=[]}
+var ROLE='';
+function login(){
+ROLE=document.getElementById('role').value;
+var p=document.getElementById('pass').value;
+var ok=false;
+if(ROLE==='general' && p==='1111'){ok=true}
+if(ROLE==='admin' && p==='2222'){ok=true}
+if(ROLE==='data' && p==='3333'){ok=true}
+if(ROLE==='warehouse' && p==='4444'){ok=true}
+if(ROLE==='keeper' && p==='5555'){ok=true}
+if(!ok){alert('كلمة المرور غلط');return}
+document.getElementById('loginBox').style.display='none';
+document.getElementById('app').classList.remove('hide');
+var nameTxt='';
+if(ROLE==='general'){nameTxt='المدير العام'}
+if(ROLE==='admin'){nameTxt='المدير الإداري'}
+if(ROLE==='data'){nameTxt='مدخل البيانات'}
+if(ROLE==='warehouse'){nameTxt='مدير المخازن'}
+if(ROLE==='keeper'){nameTxt='أمين المخزن'}
+document.getElementById('who').innerText='أنت داخل كـ: '+nameTxt;
+if(ROLE==='keeper'){document.getElementById('formCard').style.display='none'}
+render();
+}
+function getVal(id){return document.getElementById(id).value.trim()}
+function clearF(){var a=['sName','sPhone','rName','rPhone','policy','idCard','address'];for(var i=0;i<a.length;i++){document.getElementById(a[i]).value=''};document.getElementById('dest').value='';document.getElementById('editIdx').value='-1'}
+function saveData(){
+var o={sName:getVal('sName'),sPhone:getVal('sPhone'),rName:getVal('rName'),rPhone:getVal('rPhone'),policy:getVal('policy'),idCard:getVal('idCard'),dest:getVal('dest'),address:getVal('address'),status:getVal('status')};
+if(!o.sName||!o.rName||!o.policy||!o.dest){alert('اكمل البيانات: الاسماء والبوليصة والوجهة');return}
+var idx=document.getElementById('editIdx').value;
+if(idx==='-1'){DB.push(o)}else{DB[parseInt(idx)]=o}
+localStorage.setItem('zahra_v6',JSON.stringify(DB));clearF();render();alert('تم الحفظ ✅');
+}
+function render(){
+var q=document.getElementById('q').value.toLowerCase();
+var th=document.getElementById('th'),tb=document.getElementById('tb');
+if(ROLE==='keeper'){
+th.innerHTML='<th>اسم المرسل</th><th>اسم المرسل إليه</th><th>رقم هاتف المرسل إليه</th><th>الوجهة</th><th>الحالة</th><th>تغيير</th>';
+var h='';
+for(var i=0;i<DB.length;i++){var d=DB[i];if((d.sName+d.rName).toLowerCase().indexOf(q)===-1)continue;h+='<tr><td>'+d.sName+'</td><td>'+d.rName+'</td><td>'+d.rPhone+'</td><td>'+d.dest+'</td><td><span class="badge '+(d.status==='استلم'?'':'badge-red')+'">'+d.status+'</span></td><td><button class="b" onclick="tog('+i+')">تغيير استلم / لم يستلم</button></td></tr>'}
+tb.innerHTML=h||'<tr><td colspan="6">لا توجد بيانات</td></tr>';
+}else{
+th.innerHTML='<th>اسم المرسل</th><th>هاتف المرسل</th><th>اسم المرسل إليه</th><th>هاتف المرسل إليه</th><th>رقم البوليصة</th><th>إثبات الشخصية</th><th>الوجهة</th><th>العنوان</th><th>الحالة</th><th>إجراءات</th>';
+var h2='';
+for(var j=0;j<DB.length;j++){var dd=DB[j];if((dd.sName+dd.rName).toLowerCase().indexOf(q)===-1)continue;h2+='<tr><td>'+dd.sName+'</td><td>'+dd.sPhone+'</td><td>'+dd.rName+'</td><td>'+dd.rPhone+'</td><td>'+dd.policy+'</td><td>'+dd.idCard+'</td><td>'+dd.dest+'</td><td>'+dd.address+'</td><td><span class="badge '+(dd.status==='استلم'?'':'badge-red')+'">'+dd.status+'</span></td><td style="white-space:nowrap"><button class="b" onclick="editOne('+j+')">تعديل</button><button class="o" onclick="printOne('+j+')">طباعة</button><button class="r" onclick="delOne('+j+')">حذف</button></td></tr>'}
+tb.innerHTML=h2||'<tr><td colspan="10">لا توجد بيانات</td></tr>';
+}
+}
+function tog(i){DB[i].status=DB[i].status==='استلم'?'لم يستلم':'استلم';localStorage.setItem('zahra_v6',JSON.stringify(DB));render()}
+function editOne(i){var d=DB[i];document.getElementById('sName').value=d.sName;document.getElementById('sPhone').value=d.sPhone;document.getElementById('rName').value=d.rName;document.getElementById('rPhone').value=d.rPhone;document.getElementById('policy').value=d.policy;document.getElementById('idCard').value=d.idCard;document.getElementById('dest').value=d.dest;document.getElementById('address').value=d.address;document.getElementById('status').value=d.status;document.getElementById('editIdx').value=i;window.scrollTo(0,0)}
+function delOne(i){if(confirm('حذف العميل؟')){DB.splice(i,1);localStorage.setItem('zahra_v6',JSON.stringify(DB));render()}}
+function oneHTML(d){return '<table class="print-table"><tr><th>اسم المرسل</th><th>هاتف المرسل</th><th>اسم المرسل إليه</th><th>هاتف المرسل إليه</th><th>رقم البوليصة</th><th>إثبات الشخصية</th><th>الوجهة</th><th>العنوان</th><th>الحالة</th></tr><tr><td>'+d.sName+'</td><td>'+d.sPhone+'</td><td>'+d.rName+'</td><td>'+d.rPhone+'</td><td>'+d.policy+'</td><td>'+d.idCard+'</td><td>'+d.dest+'</td><td>'+d.address+'</td><td>'+d.status+'</td></tr></table>'}
+function printOne(i){document.getElementById('printBody').innerHTML='<h3 style="text-align:center">منفستو عميل واحد</h3>'+oneHTML(DB[i]);window.print()}
+function printAll(){if(DB.length===0){alert('لا توجد بيانات');return}var a='<h3 style="text-align:center">المنفستو الكامل - عدد الشحنات: '+DB.length+'</h3><table class="print-table"><tr><th>اسم المرسل</th><th>هاتف المرسل</th><th>اسم المرسل إليه</th><th>هاتف المرسل إليه</th><th>رقم البوليصة</th><th>إثبات الشخصية</th><th>الوجهة</th><th>العنوان</th><th>الحالة</th></tr>';for(var i=0;i<DB.length;i++){var d=DB[i];a+='<tr><td>'+d.sName+'</td><td>'+d.sPhone+'</td><td>'+d.rName+'</td><td>'+d.rPhone+'</td><td>'+d.policy+'</td><td>'+d.idCard+'</td><td>'+d.dest+'</td><td>'+d.address+'</td><td>'+d.status+'</td></tr>'}a+='</table>';document.getElementById('printBody').innerHTML=a;window.print()}
+</script>
+</body>
+</html>
